@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediScan AI | AI-Powered Medical Diagnosis</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-stethoscope"></i>
+                    <span>MediScan AI</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#diagnosis">Diagnosis</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>AI-Powered Medical Diagnosis</h1>
+            <p>Leveraging advanced DeepSeek AI technology to provide preliminary health assessments based on your symptoms. Always consult a healthcare professional for accurate diagnosis.</p>
+            <a href="#diagnosis" class="btn">Start Diagnosis</a>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>How It Works</h2>
+                <p>Our AI diagnostic tool analyzes your symptoms to provide potential conditions and recommendations</p>
+            </div>
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h3>Describe Symptoms</h3>
+                    <p>Provide detailed information about your symptoms, their duration, severity, and any related factors.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>AI Analysis</h3>
+                    <p>Our DeepSeek AI processes your symptoms against a vast medical knowledge base to identify potential conditions.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-medical"></i>
+                    </div>
+                    <h3>Get Results</h3>
+                    <p>Receive a preliminary assessment with potential conditions and recommended next steps.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="about" style="background-color: #f0f4f8;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Advanced Medical AI Technology</h2>
+                <p>Our system combines medical expertise with cutting-edge DeepSeek artificial intelligence</p>
+            </div>
+            <div class="image-section">
+                <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Medical AI Technology" class="medical-image">
+            </div>
+            <div class="info-grid">
+                <div class="info-card">
+                    <img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="AI Analysis">
+                    <h3>Smart Analysis</h3>
+                    <p>Our AI evaluates symptoms with precision using advanced pattern recognition.</p>
+                </div>
+                <div class="info-card">
+                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Medical Database">
+                    <h3>Comprehensive Database</h3>
+                    <p>Access to extensive medical knowledge and symptom-disease relationships.</p>
+                </div>
+                <div class="info-card">
+                    <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Privacy Protection">
+                    <h3>Privacy First</h3>
+                    <p>Your health data is processed securely with strict privacy protections.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="diagnosis">
+        <div class="container">
+            <div class="section-title">
+                <h2>Symptom Checker</h2>
+                <p>Describe your symptoms in detail for a more accurate assessment</p>
+            </div>
+            
+            <div class="ai-model-info">
+                <h3><i class="fas fa-robot"></i> Powered by DeepSeek AI</h3>
+                <p>No API key required - our advanced AI model provides instant symptom analysis</p>
+            </div>
+            
+            <div class="image-section">
+                <img src="https://thunderdungeon.com/wp-content/uploads/2023/09/doctor-memes-6.jpg" alt="Symptom Analysis" class="medical-image">
+            </div>
+            
+            <div class="diagnosis-form">
+                <form id="symptomForm">
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" class="form-control" min="1" max="120" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" class="form-control" required>
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="symptoms">Describe Your Symptoms</label>
+                        <textarea id="symptoms" class="form-control" placeholder="Please describe your symptoms in detail, including when they started, their severity, and any factors that make them better or worse..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Symptom Duration</label>
+                        <select id="duration" class="form-control" required>
+                            <option value="">Select Duration</option>
+                            <option value="hours">Less than 24 hours</option>
+                            <option value="days">1-7 days</option>
+                            <option value="weeks">1-4 weeks</option>
+                            <option value="months">More than 1 month</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Common Symptoms (Select all that apply)</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="fever" value="fever">
+                                <label for="fever">Fever</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="headache" value="headache">
+                                <label for="headache">Headache</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="cough" value="cough">
+                                <label for="cough">Cough</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="fatigue" value="fatigue">
+                                <label for="fatigue">Fatigue</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="nausea" value="nausea">
+                                <label for="nausea">Nausea</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="pain" value="pain">
+                                <label for="pain">Body Pain</label>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Analyze Symptoms with DeepSeek AI</button>
+                </form>
+                
+                <div class="loading" id="loadingIndicator">
+                    <div class="spinner"></div>
+                    <p>Analyzing your symptoms with DeepSeek AI...</p>
+                </div>
+                
+                <div class="result-container" id="resultContainer">
+                    <div class="result-header">
+                        <h3 class="result-title">Potential Condition</h3>
+                        <span class="confidence" id="confidenceLevel">AI Analysis</span>
+                    </div>
+                    <div class="result-content" id="resultContent"></div>
+                    <div class="disclaimer">
+                        <p><strong>Important Disclaimer:</strong> This AI-powered tool provides preliminary health information only and is not a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>MediScan AI</h3>
+                    <p>Advanced AI technology for preliminary health assessments.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#diagnosis">Symptom Checker</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@mediscan.ai</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Health Tech Ave, MedCity</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 MediScan AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="app.js"></script>
+</body>
+</html>
