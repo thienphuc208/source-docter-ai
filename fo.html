@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tính Toán Dinh Dưỡng - MediScan Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/fo.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-apple-alt"></i>
+                    <span>Dinh Dưỡng Thông Minh</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="r.html">← Trang Chính</a></li>
+                        <li><a href="#calculator">Tính Calo</a></li>
+                        <li><a href="#recommendations">Lời Khuyên</a></li>
+                        <li><a href="#tracking">Theo Dõi</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tính Toán Calo & Dinh Dưỡng</h2>
+                <p>Phân tích bữa ăn và đưa ra khuyến nghị dinh dưỡng cá nhân hóa</p>
+            </div>
+
+            <div class="nutrition-container">
+                <div class="user-info-form">
+                    <div class="form-group">
+                        <label for="age">Tuổi</label>
+                        <input type="number" id="age" class="form-control" min="1" max="120" value="30">
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Giới tính</label>
+                        <select id="gender" class="form-control">
+                            <option value="male">Nam</option>
+                            <option value="female">Nữ</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="weight">Cân nặng (kg)</label>
+                        <input type="number" id="weight" class="form-control" min="1" max="300" value="65">
+                    </div>
+                    <div class="form-group">
+                        <label for="height">Chiều cao (cm)</label>
+                        <input type="number" id="height" class="form-control" min="50" max="250" value="170">
+                    </div>
+                    <div class="form-group">
+                        <label for="activity">Mức độ vận động</label>
+                        <select id="activity" class="form-control">
+                            <option value="1.2">Ít vận động</option>
+                            <option value="1.375">Vận động nhẹ</option>
+                            <option value="1.55" selected>Vận động vừa</option>
+                            <option value="1.725">Vận động nhiều</option>
+                            <option value="1.9">Vận động rất nhiều</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="goal">Mục tiêu</label>
+                        <select id="goal" class="form-control">
+                            <option value="lose">Giảm cân</option>
+                            <option value="maintain" selected>Duy trì cân nặng</option>
+                            <option value="gain">Tăng cân</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="meal-tabs">
+                    <div class="meal-tab active" data-meal="breakfast">Bữa sáng</div>
+                    <div class="meal-tab" data-meal="lunch">Bữa trưa</div>
+                    <div class="meal-tab" data-meal="dinner">Bữa tối</div>
+                    <div class="meal-tab" data-meal="snack">Bữa phụ</div>
+                </div>
+
+                <div class="meal-section">
+                    <div class="meal-header">
+                        <h3 id="currentMealTitle">Bữa sáng</h3>
+                        <button class="btn btn-outline" onclick="clearCurrentMeal()">Xóa bữa ăn</button>
+                    </div>
+
+                    <div class="food-search">
+                        <input type="text" id="foodSearch" class="form-control" placeholder="Tìm kiếm thực phẩm..."
+                            onkeyup="searchFood()">
+                        <button class="btn" onclick="searchFood()">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+
+                    <div class="food-categories">
+                        <button class="category-btn active" data-category="all">Tất cả</button>
+                        <button class="category-btn" data-category="grains">Ngũ cốc</button>
+                        <button class="category-btn" data-category="protein">Đạm</button>
+                        <button class="category-btn" data-category="vegetables">Rau củ</button>
+                        <button class="category-btn" data-category="fruits">Trái cây</button>
+                        <button class="category-btn" data-category="dairy">Sữa</button>
+                        <button class="category-btn" data-category="beverages">Đồ uống</button>
+                        <button class="category-btn" data-category="vietnamese">Món Việt</button>
+                    </div>
+
+                    <div class="food-list" id="foodList">
+                    </div>
+
+                    <div class="selected-foods">
+                        <h4 style="margin-bottom: 1rem;">Thực phẩm đã chọn</h4>
+                        <div id="selectedFoodsList"></div>
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary" style="width: 100%; margin-top: 1rem;" onclick="calculateNutrition()">
+                    <i class="fas fa-calculator"></i> Phân Tích Dinh Dưỡng
+                </button>
+
+                <div class="nutrition-summary" id="nutritionSummary" style="display: none;">
+                    <h3><i class="fas fa-chart-bar"></i> Tổng Quan Dinh Dưỡng</h3>
+                    <div class="nutrition-stats">
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalCalories">0</div>
+                            <div class="stat-label">Calories</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalProtein">0g</div>
+                            <div class="stat-label">Protein</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalCarb">0g</div>
+                            <div class="stat-label">Carb</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalFat">0g</div>
+                            <div class="stat-label">Fat</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalFiber">0g</div>
+                            <div class="stat-label">Chất xơ</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalSugar">0g</div>
+                            <div class="stat-label">Đường</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recommendations" id="recommendations" style="display: none;">
+                    <h3><i class="fas fa-lightbulb"></i> Khuyến Nghị Dinh Dưỡng</h3>
+                    <div id="recommendationsContent"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h3>Dinh Dưỡng Thông Minh</h3>
+                    <p>Phân tích và tối ưu hóa chế độ dinh dưỡng với AI</p>
+                </div>
+                <div>
+                    <h3>Liên hệ</h3>
+                    <p>Hotline: 1800 1234</p>
+                    <p>Email: nutrition@mediscan.vn</p>
+                </div>
+                <div>
+                    <h3>Hỗ trợ</h3>
+                    <p>Tư vấn dinh dưỡng</p>
+                    <p>Kế hoạch ăn uống</p>
+                    <p>Theo dõi sức khỏe</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 MediScan AI Pro. Tất cả quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/fo.js"></script>
+</body>
+
+</html>

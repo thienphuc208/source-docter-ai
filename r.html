@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediScan AI Pro | Hệ Thống Chăm Sóc Sức Khỏe Toàn Diện</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <link rel="stylesheet" href="css/r.css">
+</head>
+
+<body>
+    <div class="floating-elements">
+        <div class="floating-element" style="width: 40px; height: 40px; top: 10%; left: 10%; animation-delay: 0s;">
+        </div>
+        <div class="floating-element" style="width: 60px; height: 60px; top: 20%; left: 70%; animation-delay: 2s;">
+        </div>
+        <div class="floating-element" style="width: 30px; height: 30px; top: 60%; left: 20%; animation-delay: 4s;">
+        </div>
+        <div class="floating-element" style="width: 50px; height: 50px; top: 40%; left: 80%; animation-delay: 6s;">
+        </div>
+        <div class="floating-element" style="width: 35px; height: 35px; top: 80%; left: 40%; animation-delay: 8s;">
+        </div>
+    </div>
+
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-stethoscope"></i>
+                    <span>MediScan AI Pro</span>
+                    <span class="professional-badge">PRO</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Trang Chủ</a></li>
+                        <li><a href="d.html">Dược Phẩm</a></li>
+                        <li><a href="#diagnosis">Chẩn Đoán</a></li>
+                        <li><a href="#patient">Sức Khỏe Toàn Diện</a></li>
+                        <li><a href="#telemedicine">Bác Sĩ Trực Tuyến</a></li>
+                        <li><a href="f.html">Theo Giỏi Sức Khỏe Gia Đình</a></li>
+                        <li><a href="fo.html">Dinh Dưỡng</a></li>
+                        <li><a href="#contact">Liên Hệ</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <div class="language-selector">
+                        <button class="auth-btn" id="languageBtn">
+                            <i class="fas fa-globe"></i> VN
+                        </button>
+                        <div class="language-dropdown" id="languageDropdown">
+                            <div class="language-option" data-lang="vn">Tiếng Việt</div>
+                            <div class="language-option" data-lang="en">English</div>
+                            <div class="language-option" data-lang="fr">Français</div>
+                        </div>
+                    </div>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="auth-btn" id="loginBtn">Đăng Nhập</button>
+                    <button class="auth-btn primary" id="registerBtn">Đăng Ký</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Hệ Thống Chăm Sóc Sức Khỏe Toàn Diện</h1>
+                <p>Sử dụng công nghệ AI tiên tiến để cung cấp đánh giá sức khỏe, theo dõi thể chất và khuyến nghị dinh
+                    dưỡng cá nhân hóa.</p>
+                <a href="#dashboard" class="btn">Bắt Đầu Hành Trình Sức Khỏe</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="dashboard">
+        <div class="container">
+            <div class="section-title">
+                <h2>Dashboard Sức Khỏe Cá Nhân</h2>
+                <p>Tổng quan toàn diện về tình trạng sức khỏe của bạn</p>
+            </div>
+
+            <div class="dashboard">
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <i class="fas fa-heartbeat"></i>
+                        <h3 id="healthScore">85</h3>
+                        <p>Điểm Sức Khỏe</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <i class="fas fa-walking"></i>
+                        <h3 id="stepsCount">8,542</h3>
+                        <p>Số Bước Chân</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <i class="fas fa-bed"></i>
+                        <h3 id="sleepHours">7.2</h3>
+                        <p>Giờ Ngủ</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <i class="fas fa-apple-alt"></i>
+                        <h3 id="calories">1,850</h3>
+                        <p>Calories</p>
+                    </div>
+                </div>
+
+                <div class="health-metrics">
+                    <div class="metric-card">
+                        <h4>Huyết Áp</h4>
+                        <div class="value">120/80</div>
+                        <div class="trend up">↗ Bình thường</div>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Đường Huyết</h4>
+                        <div class="value">95 mg/dL</div>
+                        <div class="trend up">↗ Ổn định</div>
+                    </div>
+                    <div class="metric-card">
+                        <h4>BMI</h4>
+                        <div class="value">22.5</div>
+                        <div class="trend down">↘ Khỏe mạnh</div>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Nhịp Tim</h4>
+                        <div class="value">72 BPM</div>
+                        <div class="trend up">↗ Bình thường</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Cách Thức Hoạt Động</h2>
+                <p>Hệ thống toàn diện của chúng tôi kết hợp chẩn đoán AI với theo dõi sức khỏe và khuyến nghị lối sống
+                </p>
+            </div>
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h3>Chẩn Đoán Thông Minh</h3>
+                    <p>Phân tích triệu chứng với AI để xác định tình trạng sức khỏe tiềm ẩn và đưa ra khuyến nghị.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Theo Dõi Thể Chất</h3>
+                    <p>Lập kế hoạch tập luyện cá nhân hóa và theo dõi tiến độ hoạt động thể chất của bạn.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <h3>Dinh Dưỡng Tối Ưu</h3>
+                    <p>Nhận khuyến nghị thực phẩm phù hợp với tình trạng sức khỏe và mục tiêu của bạn.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="about" style="background-color: #f0f4f8;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Công Nghệ AI Y Tế Tiên Tiến</h2>
+                <p>Hệ thống của chúng tôi kết hợp chuyên môn y tế với trí tuệ nhân tạo tiên tiến</p>
+            </div>
+            <div class="image-section">
+                <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                    alt="Công nghệ AI Y tế" class="medical-image">
+            </div>
+            <div class="info-grid">
+                <div class="info-card">
+                    <img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                        alt="Phân tích AI">
+                    <h3>Phân Tích Thông Minh</h3>
+                    <p>AI của chúng tôi đánh giá triệu chứng với độ chính xác cao bằng cách sử dụng nhận dạng mẫu tiên
+                        tiến.</p>
+                </div>
+                <div class="info-card">
+                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                        alt="Cơ sở dữ liệu Y tế">
+                    <h3>Cơ Sở Dữ Liệu Toàn Diện</h3>
+                    <p>Truy cập vào kiến thức y tế rộng lớn và mối quan hệ giữa triệu chứng-bệnh tật.</p>
+                </div>
+                <div class="info-card">
+                    <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                        alt="Bảo vệ Quyền riêng tư">
+                    <h3>Quyền Riêng Tư Trên Hết</h3>
+                    <p>Dữ liệu sức khỏe của bạn được xử lý an toàn với các biện pháp bảo vệ quyền riêng tư nghiêm ngặt.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="diagnosis">
+        <div class="container">
+            <div class="section-title">
+                <h2>Kiểm Tra Triệu Chứng</h2>
+                <p>Mô tả triệu chứng của bạn chi tiết để có đánh giá chính xác hơn</p>
+            </div>
+
+            <div class="ai-model-info">
+                <h3><i class="fas fa-robot"></i> Được cung cấp bởi AI Tiên Tiến</h3>
+                <p>Mô hình AI của chúng tôi cung cấp phân tích triệu chứng tức thì và khuyến nghị toàn diện</p>
+            </div>
+
+            <div class="image-section">
+                <img src="https://thunderdungeon.com/wp-content/uploads/2023/09/doctor-memes-6.jpg"
+                    alt="Phân tích Triệu chứng" class="medical-image">
+            </div>
+
+            <div class="diagnosis-form">
+                <form id="symptomForm">
+                    <div class="form-group">
+                        <label for="age">Tuổi</label>
+                        <input type="number" id="age" class="form-control" min="1" max="120" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Giới tính</label>
+                        <select id="gender" class="form-control" required>
+                            <option value="">Chọn Giới tính</option>
+                            <option value="male">Nam</option>
+                            <option value="female">Nữ</option>
+                            <option value="other">Khác</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="symptoms">Mô Tả Triệu Chứng Của Bạn</label>
+                        <textarea id="symptoms" class="form-control"
+                            placeholder="Vui lòng mô tả chi tiết triệu chứng của bạn, bao gồm khi nào chúng bắt đầu, mức độ nghiêm trọng và bất kỳ yếu tố nào làm chúng tốt hơn hoặc tệ hơn..."
+                            required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Thời Gian Triệu Chứng</label>
+                        <select id="duration" class="form-control" required>
+                            <option value="">Chọn Thời Gian</option>
+                            <option value="hours">Dưới 24 giờ</option>
+                            <option value="days">1-7 ngày</option>
+                            <option value="weeks">1-4 tuần</option>
+                            <option value="months">Hơn 1 tháng</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Triệu Chứng Thường Gặp (Chọn tất cả các triệu chứng phù hợp)</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="fever" value="fever">
+                                <label for="fever">Sốt</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="headache" value="headache">
+                                <label for="headache">Đau đầu</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="cough" value="cough">
+                                <label for="cough">Ho</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="fatigue" value="fatigue">
+                                <label for="fatigue">Mệt mỏi</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="nausea" value="nausea">
+                                <label for="nausea">Buồn nôn</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="pain" value="pain">
+                                <label for="pain">Đau cơ thể</label>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Phân Tích Triệu Chứng với
+                        AI</button>
+                </form>
+
+                <div class="loading" id="loadingIndicator">
+                    <div class="spinner"></div>
+                    <p>Đang phân tích triệu chứng của bạn với AI...</p>
+                </div>
+
+                <div class="result-container" id="resultContainer">
+                    <div class="result-header">
+                        <h3 class="result-title">Tình Trạng Tiềm Ần</h3>
+                        <span class="confidence" id="confidenceLevel">Phân Tích AI</span>
+                    </div>
+                    <div class="result-content" id="resultContent"></div>
+                    <div class="disclaimer">
+                        <p><strong>Quan Trọng - Tuyên Bố Miễn Trừ Trách Nhiệm:</strong> Công cụ hỗ trợ AI này chỉ cung
+                            cấp thông tin sức khỏe sơ bộ và không thay thế cho lời khuyên, chẩn đoán hoặc điều trị y tế
+                            chuyên nghiệp. Luôn tìm kiếm lời khuyên từ bác sĩ hoặc nhà cung cấp dịch vụ y tế có trình độ
+                            khác với bất kỳ câu hỏi nào bạn có thể có về tình trạng sức khỏe.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="familyHealth">
+        <div class="container">
+            <div class="section-title">
+                <h2>Theo Dõi Sức Khỏe Gia Đình</h2>
+                <p>Quản lý sức khỏe toàn diện cho cả gia đình bạn</p>
+            </div>
+
+            <div class="family-health">
+                <div class="family-grid">
+                    <div class="family-member">
+                        <div class="member-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h4>Nguyễn Văn A</h4>
+                        <p>Cha - 45 tuổi</p>
+                        <div class="health-status">🟢 Khỏe mạnh</div>
+                    </div>
+                    <div class="family-member">
+                        <div class="member-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h4>Trần Thị B</h4>
+                        <p>Mẹ - 42 tuổi</p>
+                        <div class="health-status">🟡 Cần theo dõi</div>
+                    </div>
+                    <div class="family-member">
+                        <div class="member-avatar">
+                            <i class="fas fa-child"></i>
+                        </div>
+                        <h4>Nguyễn Văn C</h4>
+                        <p>Con trai - 12 tuổi</p>
+                        <div class="health-status">🟢 Khỏe mạnh</div>
+                    </div>
+                    <div class="family-member">
+                        <div class="member-avatar">
+                            <i class="fas fa-baby"></i>
+                        </div>
+                        <h4>Nguyễn Thị D</h4>
+                        <p>Con gái - 5 tuổi</p>
+                        <div class="health-status">🟢 Khỏe mạnh</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vaccination-tracker">
+                <h3>Theo Dõi Tiêm Chủng</h3>
+                <div class="vaccination-list">
+                    <div class="vaccine-item completed">
+                        <div>
+                            <h5>Vắc xin COVID-19</h5>
+                            <p>Mũi 3 - Hoàn thành</p>
+                        </div>
+                        <div>12/12/2023</div>
+                    </div>
+                    <div class="vaccine-item completed">
+                        <div>
+                            <h5>Vắc xin Cúm</h5>
+                            <p>Mùa 2023-2024</p>
+                        </div>
+                        <div>15/11/2023</div>
+                    </div>
+                    <div class="vaccine-item pending">
+                        <div>
+                            <h5>Vắc xin Viêm Gan B</h5>
+                            <p>Mũi nhắc lại</p>
+                        </div>
+                        <div>15/03/2024</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="healthGoals">
+        <div class="container">
+            <div class="section-title">
+                <h2>Mục Tiêu Sức Khỏe</h2>
+                <p>Đặt mục tiêu và theo dõi tiến độ cải thiện sức khỏe</p>
+            </div>
+
+            <div class="health-goals">
+                <div class="goals-grid">
+                    <div class="goal-card">
+                        <i class="fas fa-weight"></i>
+                        <h4>Giảm Cân</h4>
+                        <p>Mục tiêu: -5kg</p>
+                        <div class="goal-progress">
+                            <div class="goal-progress-bar" style="width: 60%"></div>
+                        </div>
+                        <span>60% hoàn thành</span>
+                    </div>
+                    <div class="goal-card">
+                        <i class="fas fa-running"></i>
+                        <h4>Tập Thể Dục</h4>
+                        <p>5 ngày/tuần</p>
+                        <div class="goal-progress">
+                            <div class="goal-progress-bar" style="width: 80%"></div>
+                        </div>
+                        <span>80% hoàn thành</span>
+                    </div>
+                    <div class="goal-card">
+                        <i class="fas fa-bed"></i>
+                        <h4>Giấc Ngủ</h4>
+                        <p>7-8 giờ/đêm</p>
+                        <div class="goal-progress">
+                            <div class="goal-progress-bar" style="width: 70%"></div>
+                        </div>
+                        <span>70% hoàn thành</span>
+                    </div>
+                    <div class="goal-card">
+                        <i class="fas fa-apple-alt"></i>
+                        <h4>Dinh Dưỡng</h4>
+                        <p>Ăn uống lành mạnh</p>
+                        <div class="goal-progress">
+                            <div class="goal-progress-bar" style="width: 65%"></div>
+                        </div>
+                        <span>65% hoàn thành</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="patient" style="background-color: #f8f9fa;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Trung Tâm Sức Khỏe Toàn Diện</h2>
+                <p>Quản lý sức khỏe toàn diện với thông tin chi tiết từ AI</p>
+            </div>
+
+            <div class="tabs">
+                <div class="tab active" data-tab="records">Hồ Sơ Y Tế</div>
+                <div class="tab" data-tab="bmi">Máy Tính BMI</div>
+                <div class="tab" data-tab="treatment">Kế Hoạch Điều Trị</div>
+                <div class="tab" data-tab="exercise">Bài Tập Thể Chất</div>
+                <div class="tab" data-tab="nutrition">Dinh Dưỡng</div>
+                <div class="tab" data-tab="healthscore">Điểm Sức Khỏe</div>
+                <div class="tab" data-tab="prediction">Dự Đoán Sức Khỏe</div>
+                <div class="tab" data-tab="hospitals">Bệnh Viện Gần Nhất</div>
+                <div class="tab" data-tab="reminders">Nhắc Uống Thuốc</div>
+                <div class="tab" data-tab="tracker">Theo Dõi Triệu Chứng</div>
+            </div>
+
+            <div class="tab-content active" id="records-content">
+                <div class="patient-record">
+                    <div class="record-header">
+                        <h3>Lịch Sử Y Tế Bệnh Nhân</h3>
+                        <button class="btn btn-primary" id="addRecordBtn">Thêm Hồ Sơ Mới</button>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientName">Tên Bệnh Nhân</label>
+                        <input type="text" id="patientName" class="form-control" placeholder="Nhập tên bệnh nhân">
+                    </div>
+                    <div class="form-group">
+                        <label for="medicalHistory">Lịch Sử Y Tế</label>
+                        <textarea id="medicalHistory" class="form-control"
+                            placeholder="Nhập lịch sử y tế, dị ứng, tình trạng mãn tính, v.v." rows="4"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="medications">Thuốc Hiện Tại</label>
+                        <textarea id="medications" class="form-control"
+                            placeholder="Liệt kê thuốc hiện tại và liều lượng" rows="3"></textarea>
+                    </div>
+                    <button class="btn btn-primary" id="saveRecordBtn">Lưu Hồ Sơ Y Tế</button>
+                </div>
+
+                <div id="recordsList" class="patient-record">
+                    <h4>Hồ Sơ Đã Lưu</h4>
+                    <div id="recordsContainer"></div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="bmi-content">
+                <div class="bmi-calculator">
+                    <h3>Máy Tính BMI</h3>
+                    <div class="form-group">
+                        <label for="height">Chiều Cao (cm)</label>
+                        <input type="number" id="height" class="form-control" placeholder="Nhập chiều cao tính bằng cm">
+                    </div>
+                    <div class="form-group">
+                        <label for="weight">Cân Nặng (kg)</label>
+                        <input type="number" id="weight" class="form-control" placeholder="Nhập cân nặng tính bằng kg">
+                    </div>
+                    <button class="btn btn-primary" id="calculateBmiBtn">Tính BMI</button>
+                    <div id="bmiResult" class="bmi-result"></div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="treatment-content">
+                <div class="treatment-plan">
+                    <h3>Kế Hoạch Điều Trị Được Tạo Bởi AI</h3>
+                    <div id="treatmentPlanContent">
+                        <div class="plan-item">
+                            <h4>Đánh Giá Ban Đầu</h4>
+                            <p>Cần đánh giá chẩn đoán hoàn chỉnh</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" id="generatePlanBtn">Tạo Kế Hoạch Điều Trị</button>
+                </div>
+            </div>
+
+            <div class="tab-content" id="exercise-content">
+                <div class="exercise-tracker">
+                    <h3>Theo Dõi Hoạt Động Thể Chất</h3>
+                    <div class="form-group">
+                        <label for="exerciseType">Loại Bài Tập</label>
+                        <select id="exerciseType" class="form-control">
+                            <option value="walking">Đi bộ</option>
+                            <option value="running">Chạy bộ</option>
+                            <option value="cycling">Đạp xe</option>
+                            <option value="swimming">Bơi lội</option>
+                            <option value="yoga">Yoga</option>
+                            <option value="strength">Tập tạ</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="exerciseDuration">Thời Gian (phút)</label>
+                        <input type="number" id="exerciseDuration" class="form-control"
+                            placeholder="Nhập thời gian tập luyện">
+                    </div>
+                    <div class="form-group">
+                        <label for="exerciseIntensity">Cường Độ</label>
+                        <select id="exerciseIntensity" class="form-control">
+                            <option value="low">Nhẹ</option>
+                            <option value="moderate">Trung bình</option>
+                            <option value="high">Cao</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-tertiary" id="logExerciseBtn">Ghi Nhận Bài Tập</button>
+
+                    <div id="exercisePlan" style="margin-top: 2rem;">
+                        <h4>Kế Hoạch Tập Luyện Đề Xuất</h4>
+                        <div class="exercise-item">
+                            <div>
+                                <h5>Đi bộ nhanh</h5>
+                                <p>30 phút, 5 ngày/tuần</p>
+                            </div>
+                            <div>
+                                <button class="btn btn-outline" data-exercise="walking">Đánh dấu hoàn thành</button>
+                            </div>
+                        </div>
+                        <div class="exercise-item">
+                            <div>
+                                <h5>Yoga cơ bản</h5>
+                                <p>20 phút, 3 ngày/tuần</p>
+                            </div>
+                            <div>
+                                <button class="btn btn-outline" data-exercise="yoga">Đánh dấu hoàn thành</button>
+                            </div>
+                        </div>
+                        <div class="exercise-item">
+                            <div>
+                                <h5>Bài tập sức mạnh</h5>
+                                <p>15 phút, 2 ngày/tuần</p>
+                            </div>
+                            <div>
+                                <button class="btn btn-outline" data-exercise="strength">Đánh dấu hoàn thành</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="exerciseHistory" style="margin-top: 2rem;">
+                        <h4>Lịch Sử Tập Luyện</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="nutrition-content">
+                <div class="nutrition-recommendations">
+                    <h3>Khuyến Nghị Dinh Dưỡng Cá Nhân Hóa</h3>
+                    <p>Dựa trên tình trạng sức khỏe và mục tiêu của bạn</p>
+
+                    <div id="nutritionContent">
+                        <div class="food-item">
+                            <div class="food-icon">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <div class="food-details">
+                                <h5>Rau xanh đậm</h5>
+                                <p>Cải bó xôi, cải xoăn, bông cải xanh</p>
+                                <div class="food-benefits">
+                                    <span class="food-benefit">Giàu vitamin</span>
+                                    <span class="food-benefit">Chống oxy hóa</span>
+                                    <span class="food-benefit">Tốt cho tiêu hóa</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="food-item">
+                            <div class="food-icon">
+                                <i class="fas fa-fish"></i>
+                            </div>
+                            <div class="food-details">
+                                <h5>Cá hồi</h5>
+                                <p>Cá béo giàu omega-3</p>
+                                <div class="food-benefits">
+                                    <span class="food-benefit">Tốt cho tim mạch</span>
+                                    <span class="food-benefit">Chống viêm</span>
+                                    <span class="food-benefit">Cải thiện trí nhớ</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="food-item">
+                            <div class="food-icon">
+                                <i class="fas fa-apple-alt"></i>
+                            </div>
+                            <div class="food-details">
+                                <h5>Quả mọng</h5>
+                                <p>Việt quất, dâu tây, mâm xôi</p>
+                                <div class="food-benefits">
+                                    <span class="food-benefit">Chống oxy hóa</span>
+                                    <span class="food-benefit">Tốt cho da</span>
+                                    <span class="food-benefit">Cải thiện tuần hoàn</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="food-item">
+                            <div class="food-icon">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <div class="food-details">
+                                <h5>Hạt chia và hạt lanh</h5>
+                                <p>Nguồn chất xơ và omega-3 thực vật</p>
+                                <div class="food-benefits">
+                                    <span class="food-benefit">Tốt cho tiêu hóa</span>
+                                    <span class="food-benefit">Giảm cholesterol</span>
+                                    <span class="food-benefit">Cân bằng đường huyết</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-tertiary" id="generateNutritionBtn" style="margin-top: 1.5rem;">Tạo Kế Hoạch
+                        Dinh Dưỡng Mới</button>
+                </div>
+            </div>
+
+            <div class="tab-content" id="healthscore-content">
+                <div class="health-score">
+                    <h3>Điểm Sức Khỏe Của Bạn</h3>
+                    <p>Đánh giá toàn diện dựa trên lối sống và tình trạng sức khỏe</p>
+
+                    <div class="score-circle">
+                        <div class="score-value">78</div>
+                    </div>
+
+                    <h4>Khá Tốt</h4>
+                    <p>Điểm sức khỏe của bạn cao hơn 65% người dùng cùng độ tuổi</p>
+
+                    <div style="margin-top: 2rem;">
+                        <h4>Điểm Chi Tiết</h4>
+                        <div class="plan-item">
+                            <h5>Thể chất</h5>
+                            <p>82 điểm - Hoạt động thể chất thường xuyên</p>
+                        </div>
+                        <div class="plan-item">
+                            <h5>Dinh dưỡng</h5>
+                            <p>75 điểm - Cần cải thiện lượng rau xanh</p>
+                        </div>
+                        <div class="plan-item">
+                            <h5>Giấc ngủ</h5>
+                            <p>70 điểm - Ngủ đủ giờ nhưng chất lượng cần cải thiện</p>
+                        </div>
+                        <div class="plan-item">
+                            <h5>Tinh thần</h5>
+                            <p>85 điểm - Quản lý căng thẳng tốt</p>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" id="updateHealthScoreBtn" style="margin-top: 1.5rem;">Cập Nhật Điểm
+                        Sức Khỏe</button>
+                </div>
+            </div>
+
+            <div class="tab-content" id="prediction-content">
+                <div class="health-prediction">
+                    <h3>Dự Đoán Nguy Cơ Sức Khỏe</h3>
+                    <p>Dựa trên triệu chứng và lịch sử y tế của bạn, AI của chúng tôi dự đoán các nguy cơ sức khỏe tiềm
+                        ẩn</p>
+                    <div class="prediction-chart" id="predictionChart">
+                        <div class="chart-bar" style="height: 30%">
+                            <div class="chart-label">Tim mạch</div>
+                        </div>
+                        <div class="chart-bar" style="height: 45%">
+                            <div class="chart-label">Hô hấp</div>
+                        </div>
+                        <div class="chart-bar" style="height: 25%">
+                            <div class="chart-label">Chuyển hóa</div>
+                        </div>
+                        <div class="chart-bar" style="height: 60%">
+                            <div class="chart-label">Nhiễm trùng</div>
+                        </div>
+                        <div class="chart-bar" style="height: 35%">
+                            <div class="chart-label">Thần kinh</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" id="updatePredictionBtn">Cập Nhật Dự Đoán</button>
+                </div>
+            </div>
+
+            <div class="tab-content" id="hospitals-content">
+                <div class="hospital-finder">
+                    <h3>Tìm Bệnh Viện & Cơ Sở Y Tế Gần Nhất</h3>
+                    <p>Nhập địa chỉ của bạn hoặc sử dụng vị trí hiện tại để tìm các cơ sở y tế gần nhất</p>
+
+                    <div class="location-search">
+                        <input type="text" id="locationInput" class="form-control" placeholder="Nhập địa chỉ của bạn">
+                        <button class="btn btn-primary" id="useCurrentLocation">
+                            <i class="fas fa-location-arrow"></i> Vị trí hiện tại
+                        </button>
+                    </div>
+
+                    <button class="btn btn-primary" id="findHospitalsBtn">Tìm Bệnh Viện Gần Nhất</button>
+
+                    <div id="hospitalMap"></div>
+
+                    <div class="hospitals-list" id="hospitalsList">
+                    </div>
+
+                    <div class="emergency-contacts">
+                        <h4><i class="fas fa-phone-alt"></i> Số Điện Thoại Khẩn Cấp</h4>
+                        <div class="contact-list">
+                            <div class="contact-item">
+                                <div>Cấp Cứu</div>
+                                <div class="contact-number">115</div>
+                                <div>Yêu cầu xe cấp cứu</div>
+                            </div>
+                            <div class="contact-item">
+                                <div>Tư vấn Y tế</div>
+                                <div class="contact-number">1900 3228</div>
+                                <div>Bộ Y tế</div>
+                            </div>
+                            <div class="contact-item">
+                                <div>Ngộ độc</div>
+                                <div class="contact-number">1900 5454 39</div>
+                                <div>Trung tâm chống độc</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="reminders-content">
+                <div class="medication-reminder">
+                    <h3>Nhắc Nhở Uống Thuốc</h3>
+                    <div class="form-group">
+                        <label for="medicationName">Tên Thuốc</label>
+                        <input type="text" id="medicationName" class="form-control" placeholder="Nhập tên thuốc">
+                    </div>
+                    <div class="form-group">
+                        <label for="medicationDosage">Liều Lượng</label>
+                        <input type="text" id="medicationDosage" class="form-control"
+                            placeholder="Ví dụ: 1 viên, 500mg">
+                    </div>
+                    <div class="form-group">
+                        <label for="reminderTime">Thời Gian Nhắc Nhở</label>
+                        <input type="time" id="reminderTime" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="reminderFrequency">Tần Suất</label>
+                        <select id="reminderFrequency" class="form-control">
+                            <option value="daily">Hàng ngày</option>
+                            <option value="weekly">Hàng tuần</option>
+                            <option value="monthly">Hàng tháng</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" id="addReminderBtn">Thêm Nhắc Nhở</button>
+
+                    <div id="remindersList" class="reminders-list" style="margin-top: 2rem;">
+                        <h4>Nhắc Nhở Đã Đặt</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tracker-content">
+                <div class="symptom-tracker">
+                    <h3>Theo Dõi Triệu Chứng Hàng Ngày</h3>
+                    <div class="form-group">
+                        <label for="symptomType">Triệu Chứng</label>
+                        <select id="symptomType" class="form-control">
+                            <option value="pain">Đau</option>
+                            <option value="fever">Sốt</option>
+                            <option value="fatigue">Mệt mỏi</option>
+                            <option value="nausea">Buồn nôn</option>
+                            <option value="headache">Đau đầu</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="symptomSeverity">Mức Độ Nghiêm Trọng (1-10)</label>
+                        <input type="range" id="symptomSeverity" class="form-control" min="1" max="10" value="5">
+                        <span id="severityValue">5</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="symptomNotes">Ghi Chú</label>
+                        <textarea id="symptomNotes" class="form-control"
+                            placeholder="Mô tả thêm về triệu chứng"></textarea>
+                    </div>
+                    <button class="btn btn-primary" id="logSymptomBtn">Ghi Nhận Triệu Chứng</button>
+
+                    <div class="tracker-chart" id="symptomChart">
+                    </div>
+
+                    <div id="symptomHistory" style="margin-top: 2rem;">
+                        <h4>Lịch Sử Triệu Chứng</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="telemedicine">
+        <div class="container">
+            <div class="section-title">
+                <h2>Kết Nối Bác Sĩ Trực Tuyến</h2>
+                <p>Tư vấn y tế từ xa với các bác sĩ chuyên khoa</p>
+            </div>
+
+            <div class="telemedicine">
+                <div class="doctors-grid">
+                    <div class="doctor-card">
+                        <div class="doctor-avatar">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h4>BS. Nguyễn Văn A</h4>
+                        <p>Chuyên khoa Tim mạch</p>
+                        <div class="doctor-rating">
+                            ⭐⭐⭐⭐⭐ (4.9)
+                        </div>
+                        <button class="btn btn-primary">Đặt Lịch Hẹn</button>
+                    </div>
+                    <div class="doctor-card">
+                        <div class="doctor-avatar">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h4>BS. Trần Thị B</h4>
+                        <p>Chuyên khoa Nhi</p>
+                        <div class="doctor-rating">
+                            ⭐⭐⭐⭐⭐ (4.8)
+                        </div>
+                        <button class="btn btn-primary">Đặt Lịch Hẹn</button>
+                    </div>
+                    <div class="doctor-card">
+                        <div class="doctor-avatar">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h4>BS. Lê Văn C</h4>
+                        <p>Chuyên khoa Tiêu hóa</p>
+                        <div class="doctor-rating">
+                            ⭐⭐⭐⭐⭐ (4.7)
+                        </div>
+                        <button class="btn btn-primary">Đặt Lịch Hẹn</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="security">
+        <div class="container">
+            <div class="section-title">
+                <h2>Bảo Mật & Quyền Riêng Tư</h2>
+                <p>Bảo vệ dữ liệu sức khỏe của bạn với công nghệ mã hóa tiên tiến</p>
+            </div>
+
+            <div class="two-factor-setup">
+                <h3>Xác Thực 2 Lớp (2FA)</h3>
+                <p>Bật xác thực 2 lớp để tăng cường bảo mật tài khoản</p>
+                <div class="security-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <p>Xác thực 2 lớp đã được kích hoạt</p>
+                </div>
+            </div>
+
+            <div class="backup-status">
+                <h3>Sao Lưu Dữ Liệu</h3>
+                <div class="backup-item success">
+                    <div>
+                        <h5>Sao lưu tự động</h5>
+                        <p>Lần sao lưu cuối: 2 giờ trước</p>
+                    </div>
+                    <i class="fas fa-check-circle" style="color: var(--success);"></i>
+                </div>
+                <div class="backup-item success">
+                    <div>
+                        <h5>Mã hóa dữ liệu</h5>
+                        <p>Dữ liệu được mã hóa end-to-end</p>
+                    </div>
+                    <i class="fas fa-check-circle" style="color: var(--success);"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="integration">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tích Hợp & Mở Rộng</h2>
+                <p>Kết nối với các dịch vụ và thiết bị y tế</p>
+            </div>
+
+            <div class="api-integration">
+                <div class="integration-cards">
+                    <div class="integration-card">
+                        <i class="fab fa-apple"></i>
+                        <h4>Apple Health</h4>
+                        <p>Đã kết nối</p>
+                    </div>
+                    <div class="integration-card">
+                        <i class="fas fa-heartbeat"></i>
+                        <h4>Google Fit</h4>
+                        <p>Đã kết nối</p>
+                    </div>
+                    <div class="integration-card">
+                        <i class="fas fa-file-medical"></i>
+                        <h4>Hồ sơ bệnh án</h4>
+                        <p>Đồng bộ hóa</p>
+                    </div>
+                    <div class="integration-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Bảo hiểm y tế</h4>
+                        <p>Liên kết sẵn sàng</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="export-options">
+                <h3>Xuất Báo Cáo Sức Khỏe</h3>
+                <p>Tải xuống báo cáo sức khỏe chi tiết của bạn</p>
+                <div class="export-buttons">
+                    <button class="btn btn-primary">
+                        <i class="fas fa-file-pdf"></i> PDF Report
+                    </button>
+                    <button class="btn btn-outline">
+                        <i class="fas fa-file-excel"></i> Excel Data
+                    </button>
+                    <button class="btn btn-outline">
+                        <i class="fas fa-print"></i> In Báo Cáo
+                    </button>
+                </div>
+            </div>
+
+            <div class="payment-section">
+                <h3>Thanh Toán & Bảo Hiểm</h3>
+                <p>Lựa chọn phương thức thanh toán</p>
+                <div class="payment-methods">
+                    <div class="payment-method active">
+                        <i class="fas fa-credit-card"></i>
+                        <p>Thẻ tín dụng</p>
+                    </div>
+                    <div class="payment-method">
+                        <i class="fas fa-university"></i>
+                        <p>Chuyển khoản</p>
+                    </div>
+                    <div class="payment-method">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <p>Bảo hiểm</p>
+                    </div>
+                    <div class="payment-method">
+                        <i class="fab fa-paypal"></i>
+                        <p>PayPal</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="community">
+        <div class="container">
+            <div class="section-title">
+                <h2>Cộng Đồng & Hỗ Trợ</h2>
+                <p>Kết nối và học hỏi từ cộng đồng</p>
+            </div>
+
+            <div class="community-forum">
+                <div class="forum-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">1,254</div>
+                        <div class="stat-label">Thành viên</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">543</div>
+                        <div class="stat-label">Bài viết</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">89</div>
+                        <div class="stat-label">Chuyên gia</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Hỗ trợ</div>
+                    </div>
+                </div>
+                <button class="btn btn-primary">Tham Gia Diễn Đàn</button>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>MediScan AI Pro</h3>
+                    <p>Công nghệ AI tiên tiến cho quản lý sức khỏe toàn diện.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Liên Kết Nhanh</h3>
+                    <ul>
+                        <li><a href="#home">Trang Chủ</a></li>
+                        <li><a href="#diagnosis">Kiểm Tra Triệu Chứng</a></li>
+                        <li><a href="#patient">Trung Tâm Sức Khỏe</a></li>
+                        <li><a href="#about">Về Chúng Tôi</a></li>
+                        <li><a href="#contact">Liên Hệ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Liên Hệ Chúng Tôi</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@mediscan.vn</li>
+                        <li><i class="fas fa-phone"></i> +84 (28) 3823 4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Đường Y Khoa, Quận 1, TP.HCM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 MediScan AI Pro. Tất cả quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="auth-modal" id="authModal">
+        <div class="auth-form">
+            <button class="close-modal" id="closeModal">&times;</button>
+            <h2 class="form-title" id="authTitle">Đăng Nhập</h2>
+            <form id="authForm">
+                <div class="form-group">
+                    <label for="authEmail">Email</label>
+                    <input type="email" id="authEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="authPassword">Mật Khẩu</label>
+                    <input type="password" id="authPassword" class="form-control" required>
+                </div>
+                <div class="form-group" id="confirmPasswordGroup" style="display: none;">
+                    <label for="authConfirmPassword">Xác Nhận Mật Khẩu</label>
+                    <input type="password" id="authConfirmPassword" class="form-control">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;" id="authSubmit">Đăng Nhập</button>
+            </form>
+            <p style="text-align: center; margin-top: 1rem;">
+                <a href="#" id="authSwitch">Chưa có tài khoản? Đăng ký</a>
+            </p>
+        </div>
+    </div>
+
+    <div class="chatbot-container">
+        <button class="chatbot-toggle" id="chatbotToggle">
+            <i class="fas fa-comment-medical"></i>
+        </button>
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <i class="fas fa-user-md"></i>
+                <div>
+                    <h3>Bác sĩ AI</h3>
+                    <div class="chatbot-status" id="chatbotStatus">Đang trực tuyến</div>
+                </div>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="message bot">
+                    Xin chào! Tôi là Bác sĩ AI của MediScan. Tôi có thể giúp gì cho sức khỏe của bạn hôm nay?
+                    <div class="message-time" id="initialMessageTime"></div>
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbotInput" placeholder="Nhập câu hỏi của bạn...">
+                <button id="sendMessageBtn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src="js/r.js"></script>
+</body>
+
+</html>

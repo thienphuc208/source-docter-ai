@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dược Phẩm & Thuốc - MediScan AI Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/d.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-pills"></i>
+                    <span>MediScan Dược Phẩm</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="r.html#diagnosis">← Quay lại Chẩn Đoán</a></li>
+                        <li><a href="#medications">Thuốc Đề Xuất</a></li>
+                        <li><a href="#cart">Giỏ Hàng</a></li>
+                        <li><a href="#delivery">Giao Hàng</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Dược Phẩm & Thuốc Được Đề Xuất</h2>
+                <p>Dựa trên kết quả chẩn đoán của bạn, đây là các loại thuốc phù hợp</p>
+            </div>
+
+            <div class="pharmacy-container">
+                <div class="diagnosis-summary">
+                    <h3>Kết Quả Chẩn Đoán</h3>
+                    <p id="diagnosisResult">Nhiễm trùng đường hô hấp trên - Triệu chứng: Sốt, Ho, Mệt mỏi</p>
+                    <p><strong>Lưu ý:</strong> Các đề xuất thuốc chỉ mang tính tham khảo. Vui lòng tham khảo ý kiến bác
+                        sĩ trước khi sử dụng.</p>
+                </div>
+
+                <div class="medication-grid" id="medications">
+                    <div class="medication-card otc-medication">
+                        <div class="medication-header">
+                            <div class="medication-name">Paracetamol 500mg</div>
+                            <div class="medication-type">OTC</div>
+                        </div>
+                        <div class="medication-details">
+                            <div class="medication-detail">
+                                <span>Công dụng:</span>
+                                <span>Hạ sốt, giảm đau</span>
+                            </div>
+                            <div class="medication-detail">
+                                <span>Liều lượng:</span>
+                                <span>1-2 viên/4-6 giờ</span>
+                            </div>
+                            <div class="medication-detail">
+                                <span>Thành phần:</span>
+                                <span>Paracetamol</span>
+                            </div>
+                        </div>
+                        <div class="medication-price">25.000 VNĐ</div>
+                        <div class="medication-actions">
+                            <button class="btn" onclick="addToCart('Paracetamol 500mg', 25000, 'OTC')">Thêm vào
+                                giỏ</button>
+                            <button class="btn btn-outline" onclick="showDetails('Paracetamol 500mg')">Chi tiết</button>
+                        </div>
+                    </div>
+
+                    <div class="medication-card otc-medication">
+                        <div class="medication-header">
+                            <div class="medication-name">Vitamin C 1000mg</div>
+                            <div class="medication-type">OTC</div>
+                        </div>
+                        <div class="medication-details">
+                            <div class="medication-detail">
+                                <span>Công dụng:</span>
+                                <span>Tăng cường miễn dịch</span>
+                            </div>
+                            <div class="medication-detail">
+                                <span>Liều lượng:</span>
+                                <span>1 viên/ngày</span>
+                            </div>
+                            <div class="medication-detail">
+                                <span>Thành phần:</span>
+                                <span>Vitamin C</span>
+                            </div>
+                        </div>
+                        <div class="medication-price">45.000 VNĐ</div>
+                        <div class="medication-actions">
+                            <button class="btn" onclick="addToCart('Vitamin C 1000mg', 45000, 'OTC')">Thêm vào
+                                giỏ</button>
+                            <button class="btn btn-outline" onclick="showDetails('Vitamin C 1000mg')">Chi tiết</button>
+                        </div>
+                    </div>
+
+                    <div class="medication-card otc-medication">
+                        <div class="medication-header">
+                            <div class="medication-name">Viên ngậm ho Bảo Thanh</div>
+                            <div class="medication-type">OTC</div>
+                        </div>
+                        <div class="medication-details">
+                            <div class="medication-detail">
+                                <span>Công dụng:</span>
+                                <span>Giảm ho, đau họng</span>
+                            </div>
+                            <div class="medication-detail">
+                                <span>Liều lượng:</span>
+                                <span>4-6 viên/ngày</span>
+                            </div>
+                            <div class="medication-detail">
+                                <span>Thành phần:</span>
+                                <span>Thảo dược</span>
+                            </div>
+                        </div>
+                        <div class="medication-price">35.000 VNĐ</div>
+                        <div class="medication-actions">
+                            <button class="btn" onclick="addToCart('Viên ngậm ho Bảo Thanh', 35000, 'OTC')">Thêm vào
+                                giỏ</button>
+                            <button class="btn btn-outline" onclick="showDetails('Viên ngậm ho Bảo Thanh')">Chi
+                                tiết</button>
+                        </div>
+                    </div>
+
+                    <div class="medication-card prescription-required">
+                        <div class="medication-header">
+                            <div class="medication-name">Amoxicillin 500mg</div>
+                            <div class="medication-type">Kê đơn</div>
+                        </div>
+                        <div class="medication-details">
+                            <div class="medication-detail">
+                                <span>Công dụng:</span>
+                                <span>Kháng sinh</span>
+                            </div>
+                            <div class="medication-detail">
+                                <span>Liều lượng:</span>
+                                <span>Theo chỉ định BS</span>
+                            </div>
+                            <div class="medication-detail">
+                                <span>Thành phần:</span>
+                                <span>Amoxicillin</span>
+                            </div>
+                        </div>
+                        <div class="medication-price">85.000 VNĐ</div>
+                        <div class="medication-actions">
+                            <button class="btn" onclick="requirePrescription('Amoxicillin 500mg')">Yêu cầu đơn
+                                thuốc</button>
+                            <button class="btn btn-outline" onclick="showDetails('Amoxicillin 500mg')">Chi tiết</button>
+                        </div>
+                    </div>
+
+                    <div class="medication-card prescription-required">
+                        <div class="medication-header">
+                            <div class="medication-name">Codein 15mg</div>
+                            <div class="medication-type">Kê đơn</div>
+                        </div>
+                        <div class="medication-details">
+                            <div class="medication-detail">
+                                <span>Công dụng:</span>
+                                <span>Giảm ho nặng</span>
+                            </div>
+                            <div class="medication-detail">
+                                <span>Liều lượng:</span>
+                                <span>Theo chỉ định BS</span>
+                            </div>
+                            <div class="medication-detail">
+                                <span>Thành phần:</span>
+                                <span>Codein phosphate</span>
+                            </div>
+                        </div>
+                        <div class="medication-price">120.000 VNĐ</div>
+                        <div class="medication-actions">
+                            <button class="btn" onclick="requirePrescription('Codein 15mg')">Yêu cầu đơn thuốc</button>
+                            <button class="btn btn-outline" onclick="showDetails('Codein 15mg')">Chi tiết</button>
+                        </div>
+                    </div>
+
+                    <div class="medication-card otc-medication">
+                        <div class="medication-header">
+                            <div class="medication-name">Nước muối sinh lý</div>
+                            <div class="medication-type">OTC</div>
+                        </div>
+                        <div class="medication-details">
+                            <div class="medication-detail">
+                                <span>Công dụng:</span>
+                                <span>Vệ sinh mũi họng</span>
+                            </div>
+                            <div class="medication-detail">
+                                <span>Liều lượng:</span>
+                                <span>Theo nhu cầu</span>
+                            </div>
+                            <div class="medication-detail">
+                                <span>Thành phần:</span>
+                                <span>NaCl 0.9%</span>
+                            </div>
+                        </div>
+                        <div class="medication-price">15.000 VNĐ</div>
+                        <div class="medication-actions">
+                            <button class="btn" onclick="addToCart('Nước muối sinh lý', 15000, 'OTC')">Thêm vào
+                                giỏ</button>
+                            <button class="btn btn-outline" onclick="showDetails('Nước muối sinh lý')">Chi tiết</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pharmacy-info">
+                    <h3><i class="fas fa-info-circle"></i> Thông tin quan trọng</h3>
+                    <p>• Các thuốc OTC (Over-the-Counter) có thể mua không cần đơn thuốc</p>
+                    <p>• Các thuốc kê đơn cần có đơn thuốc từ bác sĩ</p>
+                    <p>• Đọc kỹ hướng dẫn sử dụng trước khi dùng</p>
+                    <p>• Tham khảo ý kiến bác sĩ nếu triệu chứng không cải thiện sau 3 ngày</p>
+                </div>
+            </div>
+
+            <div class="cart-summary" id="cart">
+                <h3>Giỏ Hàng Thuốc</h3>
+                <div class="cart-items" id="cartItems">
+                    <p id="emptyCart">Giỏ hàng trống</p>
+                </div>
+                <div class="cart-total">
+                    <span>Tổng cộng:</span>
+                    <span id="cartTotal">0 VNĐ</span>
+                </div>
+                <div class="medication-actions" style="margin-top: 1rem;">
+                    <button class="btn btn-secondary" onclick="checkout()" id="checkoutBtn" disabled>Thanh Toán</button>
+                    <button class="btn btn-outline" onclick="clearCart()">Xóa Giỏ Hàng</button>
+                </div>
+            </div>
+
+            <div class="pharmacy-container" id="delivery">
+                <h3>Lựa Chọn Giao Hàng</h3>
+                <div class="delivery-options">
+                    <div class="delivery-option selected" onclick="selectDelivery('nhathuoc')">
+                        <i class="fas fa-store fa-2x"></i>
+                        <h4>Mua tại nhà thuốc</h4>
+                        <p>Nhận thuốc ngay</p>
+                        <p><strong>Miễn phí</strong></p>
+                    </div>
+                    <div class="delivery-option" onclick="selectDelivery('giaohang')">
+                        <i class="fas fa-motorcycle fa-2x"></i>
+                        <h4>Giao hàng tận nơi</h4>
+                        <p>2-4 giờ</p>
+                        <p><strong>15.000 VNĐ</strong></p>
+                    </div>
+                    <div class="delivery-option" onclick="selectDelivery('tuvanyte')">
+                        <i class="fas fa-user-md fa-2x"></i>
+                        <h4>Tư vấn y tế + Giao hàng</h4>
+                        <p>Dược sĩ tư vấn</p>
+                        <p><strong>50.000 VNĐ</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h3>MediScan Dược Phẩm</h3>
+                    <p>Kết nối chẩn đoán thông minh với giải pháp dược phẩm phù hợp</p>
+                </div>
+                <div>
+                    <h3>Liên hệ</h3>
+                    <p>Hotline: 1800 1234</p>
+                    <p>Email: pharmacy@mediscan.vn</p>
+                </div>
+                <div>
+                    <h3>Hỗ trợ</h3>
+                    <p>Tư vấn thuốc</p>
+                    <p>Hướng dẫn sử dụng</p>
+                    <p>Phản hồi chất lượng</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 MediScan AI Pro. Tất cả quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/d.js"></script>
+</body>
+
+</html>

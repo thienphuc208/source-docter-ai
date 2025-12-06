@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Sức Khỏe Gia Đình | MediScan AI Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/f.css">
+
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-stethoscope"></i>
+                    <span>MediScan AI Pro</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="r.html">Trang Chủ</a></li>
+                        <li><a href="r.html#dashboard">Dashboard</a></li>
+                        <li><a href="r.html#diagnosis">Chẩn Đoán</a></li>
+                        <li><a href="family-health.html" class="active">Sức Khỏe Gia Đình</a></li>
+                        <li><a href="r.html#telemedicine">Bác Sĩ Trực Tuyến</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="auth-btn" id="loginBtn">Đăng Nhập</button>
+                    <button class="auth-btn primary" id="registerBtn">Đăng Ký</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Quản Lý Sức Khỏe Gia Đình</h2>
+                <p>Theo dõi và quản lý thông tin sức khỏe cho tất cả thành viên trong gia đình</p>
+            </div>
+
+            <div class="dashboard">
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <i class="fas fa-users"></i>
+                        <h3 id="familyCount">0</h3>
+                        <p>Thành Viên Gia Đình</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <i class="fas fa-heartbeat"></i>
+                        <h3 id="healthyCount">0</h3>
+                        <p>Thành Viên Khỏe Mạnh</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <i class="fas fa-stethoscope"></i>
+                        <h3 id="monitorCount">0</h3>
+                        <p>Cần Theo Dõi</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <i class="fas fa-calendar-check"></i>
+                        <h3 id="vaccinationCount">0</h3>
+                        <p>Mũi Tiêm Sắp Tới</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="family-health">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h3>Thành Viên Gia Đình</h3>
+                    <button class="btn btn-primary" id="addMemberBtn">
+                        <i class="fas fa-plus"></i> Thêm Thành Viên
+                    </button>
+                </div>
+
+                <div class="family-grid" id="familyMembersContainer">
+
+                    <div class="empty-state" id="emptyFamilyState">
+                        <i class="fas fa-users"></i>
+                        <h4>Chưa có thành viên nào</h4>
+                        <p>Thêm thành viên gia đình để bắt đầu theo dõi sức khỏe</p>
+                        <button class="btn btn-primary" id="addFirstMemberBtn">Thêm Thành Viên Đầu Tiên</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vaccination-tracker">
+                <h3>Theo Dõi Tiêm Chủng</h3>
+                <p>Quản lý lịch tiêm chủng cho các thành viên trong gia đình</p>
+
+
+                <div class="empty-state" id="emptyVaccinationState">
+                    <i class="fas fa-syringe"></i>
+                    <h4>Chưa có lịch tiêm chủng</h4>
+                    <p>Thêm lịch tiêm chủng cho các thành viên trong gia đình</p>
+                </div>
+            </div>
+
+            <button class="btn btn-outline" id="addVaccinationBtn" style="margin-top: 1rem;">
+                <i class="fas fa-plus"></i> Thêm Lịch Tiêm Chủng
+            </button>
+        </div>
+        </div>
+    </section>
+
+
+    <div class="modal" id="memberModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeMemberModal">&times;</button>
+            <h2 class="modal-title" id="memberModalTitle">Thêm Thành Viên Gia Đình</h2>
+            <form id="memberForm">
+                <input type="hidden" id="memberId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="memberName">Họ và Tên *</label>
+                        <input type="text" id="memberName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="memberRelationship">Mối Quan Hệ *</label>
+                        <select id="memberRelationship" class="form-control" required>
+                            <option value="">Chọn mối quan hệ</option>
+                            <option value="self">Bản thân</option>
+                            <option value="spouse">Vợ/Chồng</option>
+                            <option value="child">Con</option>
+                            <option value="parent">Bố/Mẹ</option>
+                            <option value="sibling">Anh/Chị/Em</option>
+                            <option value="grandparent">Ông/Bà</option>
+                            <option value="other">Khác</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="memberBirthDate">Ngày Sinh *</label>
+                        <input type="date" id="memberBirthDate" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="memberGender">Giới Tính *</label>
+                        <select id="memberGender" class="form-control" required>
+                            <option value="">Chọn giới tính</option>
+                            <option value="male">Nam</option>
+                            <option value="female">Nữ</option>
+                            <option value="other">Khác</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="memberHealthStatus">Tình Trạng Sức Khỏe *</label>
+                    <select id="memberHealthStatus" class="form-control" required>
+                        <option value="">Chọn tình trạng sức khỏe</option>
+                        <option value="healthy">Khỏe mạnh</option>
+                        <option value="monitor">Cần theo dõi</option>
+                        <option value="sick">Đang bệnh</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="memberMedicalConditions">Tình Trạng Bệnh/Triệu Chứng</label>
+                    <textarea id="memberMedicalConditions" class="form-control"
+                        placeholder="Mô tả tình trạng bệnh, triệu chứng hoặc các vấn đề sức khỏe hiện tại..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="memberDoctorNotes">Ghi Chú Của Bác Sĩ</label>
+                    <textarea id="memberDoctorNotes" class="form-control"
+                        placeholder="Nhập ghi chú, lời khuyên của bác sĩ, thuốc đang sử dụng..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="memberAllergies">Dị Ứng</label>
+                    <input type="text" id="memberAllergies" class="form-control"
+                        placeholder="Liệt kê các dị ứng (nếu có)">
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Lưu Thông Tin</button>
+            </form>
+        </div>
+    </div>
+
+
+    <div class="modal" id="vaccinationModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeVaccinationModal">&times;</button>
+            <h2 class="modal-title">Thêm Lịch Tiêm Chủng</h2>
+            <form id="vaccinationForm">
+                <div class="form-group">
+                    <label for="vaccineMember">Thành Viên *</label>
+                    <select id="vaccineMember" class="form-control" required>
+                        <option value="">Chọn thành viên</option>
+                        <!-- Options will be populated dynamically -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="vaccineName">Tên Vắc-xin *</label>
+                    <input type="text" id="vaccineName" class="form-control"
+                        placeholder="Ví dụ: COVID-19, Cúm, Viêm gan B..." required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="vaccineDate">Ngày Tiêm *</label>
+                        <input type="date" id="vaccineDate" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="vaccineDose">Liều Lượng</label>
+                        <input type="text" id="vaccineDose" class="form-control"
+                            placeholder="Ví dụ: Mũi 1, Mũi 2, Mũi nhắc lại...">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="vaccineStatus">Trạng Thái *</label>
+                    <select id="vaccineStatus" class="form-control" required>
+                        <option value="pending">Sắp tới</option>
+                        <option value="completed">Đã hoàn thành</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="vaccineNotes">Ghi Chú</label>
+                    <textarea id="vaccineNotes" class="form-control"
+                        placeholder="Ghi chú về vắc-xin, phản ứng phụ..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Lưu Lịch Tiêm</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/f.js"></script>
+</body>
+
+</html>
